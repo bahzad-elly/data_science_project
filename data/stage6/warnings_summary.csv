@@ -1,0 +1,6 @@
+experiment,model,category,message,count
+E1_unweighted,LogisticRegression,FutureWarning,'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by sett,65
+E2_without_pagevalues,LogisticRegression,FutureWarning,'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by sett,65
+E3_view_A,LogisticRegression,FutureWarning,'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by sett,65
+R,LogisticRegression,FutureWarning,'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by sett,65
+R_fixed_stage4,LogisticRegression,FutureWarning,'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by sett,65

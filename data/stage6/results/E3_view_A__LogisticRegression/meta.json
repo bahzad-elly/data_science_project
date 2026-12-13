@@ -1,0 +1,17 @@
+{
+ "status": "ok",
+ "experiment": "E3_view_A",
+ "model": "LogisticRegression",
+ "seconds": 8.6,
+ "n_candidates": 4,
+ "selections_computed": 0,
+ "selections_cache_hits": 65,
+ "warnings": [
+  {
+   "category": "FutureWarning",
+   "message": "'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by sett",
+   "count": 65
+  }
+ ],
+ "finished": "2026-12-12T21:58:50"
+}

@@ -1,0 +1,44 @@
+experiment,model,best_candidate,folds_won
+E1_unweighted,CatBoost,"{""clf__depth"": 4, ""clf__learning_rate"": 0.03, ""clf__l2_leaf_reg"": 1}",1
+E1_unweighted,CatBoost,"{""clf__depth"": 4, ""clf__learning_rate"": 0.03, ""clf__l2_leaf_reg"": 3}",1
+E1_unweighted,CatBoost,"{""clf__depth"": 6, ""clf__learning_rate"": 0.03, ""clf__l2_leaf_reg"": 10}",3
+E1_unweighted,DecisionTree,"{""clf__max_depth"": 10, ""clf__min_samples_leaf"": 50}",1
+E1_unweighted,DecisionTree,"{""clf__max_depth"": 7, ""clf__min_samples_leaf"": 50}",4
+E1_unweighted,LogisticRegression,"{""clf__C"": 0.1}",4
+E1_unweighted,LogisticRegression,"{""clf__C"": 1}",1
+E1_unweighted,RandomForest,"{""clf__n_estimators"": 300, ""clf__max_depth"": 10, ""clf__min_samples_leaf"": 1}",1
+E1_unweighted,RandomForest,"{""clf__n_estimators"": 300, ""clf__max_depth"": 10, ""clf__min_samples_leaf"": 5}",1
+E1_unweighted,RandomForest,"{""clf__n_estimators"": 500, ""clf__max_depth"": 10, ""clf__min_samples_leaf"": 3}",1
+E1_unweighted,RandomForest,"{""clf__n_estimators"": 500, ""clf__max_depth"": 20, ""clf__min_samples_leaf"": 5}",1
+E1_unweighted,RandomForest,"{""clf__n_estimators"": 500, ""clf__max_depth"": null, ""clf__min_samples_leaf"": 5}",1
+E2_without_pagevalues,CatBoost,"{""clf__depth"": 4, ""clf__learning_rate"": 0.03, ""clf__l2_leaf_reg"": 1}",2
+E2_without_pagevalues,CatBoost,"{""clf__depth"": 4, ""clf__learning_rate"": 0.03, ""clf__l2_leaf_reg"": 3}",1
+E2_without_pagevalues,CatBoost,"{""clf__depth"": 6, ""clf__learning_rate"": 0.03, ""clf__l2_leaf_reg"": 10}",2
+E2_without_pagevalues,DecisionTree,"{""clf__max_depth"": 10, ""clf__min_samples_leaf"": 50}",1
+E2_without_pagevalues,DecisionTree,"{""clf__max_depth"": 5, ""clf__min_samples_leaf"": 20}",1
+E2_without_pagevalues,DecisionTree,"{""clf__max_depth"": 5, ""clf__min_samples_leaf"": 50}",1
+E2_without_pagevalues,DecisionTree,"{""clf__max_depth"": 7, ""clf__min_samples_leaf"": 50}",2
+E2_without_pagevalues,LogisticRegression,"{""clf__C"": 0.01}",5
+E2_without_pagevalues,RandomForest,"{""clf__n_estimators"": 300, ""clf__max_depth"": 10, ""clf__min_samples_leaf"": 1}",1
+E2_without_pagevalues,RandomForest,"{""clf__n_estimators"": 300, ""clf__max_depth"": 10, ""clf__min_samples_leaf"": 5}",3
+E2_without_pagevalues,RandomForest,"{""clf__n_estimators"": 500, ""clf__max_depth"": 10, ""clf__min_samples_leaf"": 3}",1
+E3_view_A,CatBoost,"{""clf__depth"": 6, ""clf__learning_rate"": 0.03, ""clf__l2_leaf_reg"": 10}",5
+E3_view_A,DecisionTree,"{""clf__max_depth"": 7, ""clf__min_samples_leaf"": 50}",5
+E3_view_A,LogisticRegression,"{""clf__C"": 0.01}",5
+E3_view_A,RandomForest,"{""clf__n_estimators"": 300, ""clf__max_depth"": 10, ""clf__min_samples_leaf"": 5}",2
+E3_view_A,RandomForest,"{""clf__n_estimators"": 500, ""clf__max_depth"": 10, ""clf__min_samples_leaf"": 3}",1
+E3_view_A,RandomForest,"{""clf__n_estimators"": 500, ""clf__max_depth"": 20, ""clf__min_samples_leaf"": 5}",1
+E3_view_A,RandomForest,"{""clf__n_estimators"": 500, ""clf__max_depth"": null, ""clf__min_samples_leaf"": 5}",1
+R,CatBoost,"{""clf__depth"": 6, ""clf__learning_rate"": 0.03, ""clf__l2_leaf_reg"": 10}",3
+R,CatBoost,"{""clf__depth"": 6, ""clf__learning_rate"": 0.03, ""clf__l2_leaf_reg"": 1}",2
+R,DecisionTree,"{""clf__max_depth"": 7, ""clf__min_samples_leaf"": 50}",5
+R,LogisticRegression,"{""clf__C"": 0.01}",5
+R,RandomForest,"{""clf__n_estimators"": 300, ""clf__max_depth"": 10, ""clf__min_samples_leaf"": 5}",3
+R,RandomForest,"{""clf__n_estimators"": 500, ""clf__max_depth"": 10, ""clf__min_samples_leaf"": 3}",2
+R_fixed_stage4,CatBoost,"{""clf__depth"": 4, ""clf__learning_rate"": 0.03, ""clf__l2_leaf_reg"": 1}",1
+R_fixed_stage4,CatBoost,"{""clf__depth"": 6, ""clf__learning_rate"": 0.03, ""clf__l2_leaf_reg"": 10}",4
+R_fixed_stage4,DecisionTree,"{""clf__max_depth"": 7, ""clf__min_samples_leaf"": 50}",5
+R_fixed_stage4,LogisticRegression,"{""clf__C"": 0.01}",5
+R_fixed_stage4,RandomForest,"{""clf__n_estimators"": 300, ""clf__max_depth"": 10, ""clf__min_samples_leaf"": 5}",1
+R_fixed_stage4,RandomForest,"{""clf__n_estimators"": 500, ""clf__max_depth"": 10, ""clf__min_samples_leaf"": 3}",3
+R_fixed_stage4,RandomForest,"{""clf__n_estimators"": 500, ""clf__max_depth"": null, ""clf__min_samples_leaf"": 5}",1

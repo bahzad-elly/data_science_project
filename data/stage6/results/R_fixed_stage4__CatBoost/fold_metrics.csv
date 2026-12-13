@@ -1,0 +1,6 @@
+experiment,model,outer,n_train,n_val,best_index,best_candidate,n_selected_features,seconds_tune_and_refit,average_precision,roc_auc,precision,recall,f1,balanced_accuracy,threshold
+R_fixed_stage4,CatBoost,0,7811,1953,5,"{""clf__depth"": 6, ""clf__learning_rate"": 0.03, ""clf__l2_leaf_reg"": 10}",,759.3,0.7242940195632184,0.9289677012274248,0.6553846153846153,0.696078431372549,0.6751188589540412,0.8140380013571913,0.75
+R_fixed_stage4,CatBoost,1,7811,1953,0,"{""clf__depth"": 4, ""clf__learning_rate"": 0.03, ""clf__l2_leaf_reg"": 1}",,726.7,0.7262602334338373,0.925837577590323,0.6369426751592356,0.6557377049180327,0.6462035541195477,0.7932814738182397,0.77
+R_fixed_stage4,CatBoost,2,7811,1953,5,"{""clf__depth"": 6, ""clf__learning_rate"": 0.03, ""clf__l2_leaf_reg"": 10}",,619.6,0.7641111535499878,0.9319910870603215,0.6246498599439776,0.7311475409836066,0.6737160120845922,0.824918430685978,0.68
+R_fixed_stage4,CatBoost,3,7811,1953,5,"{""clf__depth"": 6, ""clf__learning_rate"": 0.03, ""clf__l2_leaf_reg"": 10}",,693.4,0.7878644926756952,0.9421792933312112,0.648936170212766,0.8,0.7165932452276065,0.8599514563106796,0.66
+R_fixed_stage4,CatBoost,4,7812,1952,5,"{""clf__depth"": 6, ""clf__learning_rate"": 0.03, ""clf__l2_leaf_reg"": 10}",,603.9,0.7496442723731992,0.9346890023589836,0.6838709677419355,0.6950819672131148,0.6894308943089431,0.8177899210686096,0.72

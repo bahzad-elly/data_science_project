@@ -1,0 +1,11 @@
+{
+ "status": "ok",
+ "experiment": "E2_without_pagevalues",
+ "model": "CatBoost",
+ "seconds": 2952.7,
+ "n_candidates": 12,
+ "selections_computed": 20,
+ "selections_cache_hits": 165,
+ "warnings": [],
+ "finished": "2026-12-13T02:37:14"
+}

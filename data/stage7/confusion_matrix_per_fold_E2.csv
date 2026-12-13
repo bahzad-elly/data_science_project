@@ -1,0 +1,5 @@
+model,tn_mean,tn_std,fp_mean,fp_std,fn_mean,fn_std,tp_mean,tp_std
+LogisticRegression,1191.6,44.81,456.0,44.79,121.6,17.23,183.6,17.17
+DecisionTree,1192.4,83.27,455.2,83.12,127.4,16.33,177.8,16.3
+RandomForest,1245.2,60.15,402.4,60.05,112.6,16.62,192.6,16.91
+CatBoost,1292.6,31.0,355.0,31.41,124.8,8.11,180.4,7.73

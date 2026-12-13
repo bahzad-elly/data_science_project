@@ -1,0 +1,11 @@
+{
+ "status": "ok",
+ "experiment": "R_fixed_stage4",
+ "model": "CatBoost",
+ "seconds": 3403.4,
+ "n_candidates": 12,
+ "selections_computed": 0,
+ "selections_cache_hits": 0,
+ "warnings": [],
+ "finished": "2026-12-13T19:25:23"
+}

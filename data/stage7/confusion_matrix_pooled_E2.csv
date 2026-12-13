@@ -1,0 +1,5 @@
+model,tn,fp,fn,tp
+LogisticRegression,5958,2280,608,918
+DecisionTree,5962,2276,637,889
+RandomForest,6226,2012,563,963
+CatBoost,6463,1775,624,902

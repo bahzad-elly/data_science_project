@@ -1,0 +1,52 @@
+{
+ "model": "RandomForest",
+ "scenario": "E2_without_pagevalues",
+ "best_candidate": {
+  "clf__n_estimators": 500,
+  "clf__max_depth": null,
+  "clf__min_samples_leaf": 5
+ },
+ "best_index": 7,
+ "threshold": 0.45,
+ "inner_cv_AP_per_candidate": [
+  0.3625195369887732,
+  0.37352434397645284,
+  0.3728590085620578,
+  0.374429363686684,
+  0.3710610867951886,
+  0.37314401009933856,
+  0.36430354499706025,
+  0.3748111683663981,
+  0.3717640944060938,
+  0.3679134534269542,
+  0.3741408020436971,
+  0.37399395798925683
+ ],
+ "n_train": 9764,
+ "selected_features": [
+  "ExitRates",
+  "log_ProductRelated_Duration",
+  "ProductRelated_Duration",
+  "BounceExitGap",
+  "BounceRates",
+  "AvgTimePerPage",
+  "ProductTimeShare",
+  "ProductPageShare",
+  "ProductRelated",
+  "Season_Autumn",
+  "Administrative",
+  "log_Administrative_Duration",
+  "Administrative_Duration",
+  "IsReturning",
+  "Season_Spring",
+  "IsNov",
+  "TrafficGroup_T2",
+  "log_Informational_Duration",
+  "TrafficGroup_T3",
+  "Month_May",
+  "Informational_Duration"
+ ],
+ "seconds": 106.4,
+ "frozen_at": "2026-12-13T21:17:50",
+ "note": "Hyper-parameters and threshold chosen from inner CV / inner out-of-fold predictions on the training portion only."
+}

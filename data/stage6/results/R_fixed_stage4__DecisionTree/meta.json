@@ -1,0 +1,11 @@
+{
+ "status": "ok",
+ "experiment": "R_fixed_stage4",
+ "model": "DecisionTree",
+ "seconds": 20.7,
+ "n_candidates": 12,
+ "selections_computed": 0,
+ "selections_cache_hits": 0,
+ "warnings": [],
+ "finished": "2026-12-13T02:47:53"
+}

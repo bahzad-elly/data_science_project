@@ -1,0 +1,15 @@
+Dear Students; 
+
+
+Project requirements:
+
+1.Problem Definition: Clearly explain the problem you want to solve and why it is important.
+2.Dataset: Collect a suitable dataset related to your project and explain its source.
+3.Data Cleaning (EDA): Explore, clean, and prepare your dataset. Handle missing values, duplicates, and incorrect data.
+4.Feature Engineering and Selection: Create useful features and select the most important ones for your proposed model.
+5.Proposed Model or Algorithm: Select and explain the model or algorithm you will use to solve the problem. You can use existing methods or develop your own model using mathematical equations and formulas. You must understand how your proposed model works.
+6.Model Training and Testing: Train and test your model using suitable data and evaluation metrics.
+7.Comparison: Compare your proposed model with at least one existing model or method. Explain the differences and any improvements achieved.
+8.Python GUI Dashboard: Develop a clear, simple, and functional GUI Dashboard using Python. Avoid unnecessary colours and complicated designs.
+9.Results and Visualization: Display data analysis, graphs, model outputs, testing results, and comparisons on your dashboard.
+10.final Presentation: Demonstrate your working dashboard, explain your methods and results, and answer questions about your project.

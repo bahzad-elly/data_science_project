@@ -1,0 +1,22 @@
+[resume] R x LogisticRegression: already complete
+[resume] R x DecisionTree: already complete
+[resume] R x RandomForest: already complete
+[start] R x CatBoost  candidates=12  00:08:22
+[done ] R x CatBoost  3024.0s  warnings=0  AP mean=0.7514
+[resume] E1_unweighted x LogisticRegression: already complete
+[resume] E1_unweighted x DecisionTree: already complete
+[resume] E1_unweighted x RandomForest: already complete
+[start] E1_unweighted x CatBoost  candidates=12  00:58:46
+[done ] E1_unweighted x CatBoost  2955.8s  warnings=0  AP mean=0.7546
+[resume] E2_without_pagevalues x LogisticRegression: already complete
+[resume] E2_without_pagevalues x DecisionTree: already complete
+[resume] E2_without_pagevalues x RandomForest: already complete
+[start] E2_without_pagevalues x CatBoost  candidates=12  01:48:01
+[done ] E2_without_pagevalues x CatBoost  2952.7s  warnings=0  AP mean=0.3744
+[resume] E3_view_A x LogisticRegression: already complete
+[resume] E3_view_A x DecisionTree: already complete
+[resume] E3_view_A x RandomForest: already complete
+[start] E3_view_A x CatBoost  candidates=12  02:37:14
+[done ] E3_view_A x CatBoost  601.3s  warnings=0  AP mean=0.7483
+FAILURES: none
+full exit=0

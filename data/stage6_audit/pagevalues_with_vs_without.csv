@@ -1,0 +1,11 @@
+,,average_precision,average_precision,roc_auc,roc_auc,precision,precision,recall,recall,f1,f1,balanced_accuracy,balanced_accuracy
+,,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+model,experiment,,,,,,,,,,,,
+CatBoost,E2_without_pagevalues,0.3744,0.0275,0.7813,0.0149,0.3376,0.0147,0.5911,0.026,0.4294,0.0129,0.6878,0.0101
+CatBoost,R,0.7514,0.025,0.933,0.0058,0.6321,0.0306,0.7425,0.0346,0.6818,0.0143,0.8309,0.0129
+DecisionTree,E2_without_pagevalues,0.3154,0.0161,0.7322,0.0132,0.2835,0.0221,0.5826,0.0535,0.3796,0.009,0.6531,0.0058
+DecisionTree,R,0.7122,0.0203,0.9201,0.0072,0.6225,0.0292,0.7163,0.0389,0.665,0.0142,0.8176,0.0148
+LogisticRegression,E2_without_pagevalues,0.3264,0.0295,0.7464,0.0239,0.2846,0.0106,0.6121,0.0638,0.3879,0.0203,0.6636,0.0212
+LogisticRegression,R,0.6725,0.0273,0.9215,0.0076,0.6081,0.0375,0.7536,0.0271,0.6724,0.0245,0.8315,0.0135
+RandomForest,E2_without_pagevalues,0.3801,0.0273,0.7787,0.0136,0.3252,0.0189,0.631,0.0548,0.428,0.0166,0.6934,0.0161
+RandomForest,R,0.7524,0.0272,0.934,0.0047,0.6454,0.031,0.7457,0.0251,0.6916,0.0226,0.8348,0.0133

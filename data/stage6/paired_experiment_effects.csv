@@ -1,0 +1,97 @@
+experiment,changed_factor,model,metric,mean_diff_vs_R,sd_diff,folds_higher,folds_lower,n_folds
+E1_unweighted,class weights (weighted -> unweighted),LogisticRegression,average_precision,0.018328140726558372,0.00621105245357119,5,0,5
+E1_unweighted,class weights (weighted -> unweighted),LogisticRegression,roc_auc,-0.00542435920639972,0.004131604848850499,0,5,5
+E1_unweighted,class weights (weighted -> unweighted),LogisticRegression,precision,0.004670900682087864,0.02287414196031414,4,1,5
+E1_unweighted,class weights (weighted -> unweighted),LogisticRegression,recall,0.005258759241401489,0.028247298727535824,2,3,5
+E1_unweighted,class weights (weighted -> unweighted),LogisticRegression,f1,0.004788940359812322,0.007509187403126328,4,1,5
+E1_unweighted,class weights (weighted -> unweighted),LogisticRegression,balanced_accuracy,0.0032976290415364985,0.008898059397942104,2,3,5
+E1_unweighted,class weights (weighted -> unweighted),DecisionTree,average_precision,-0.002025785384937695,0.012618447422932227,2,3,5
+E1_unweighted,class weights (weighted -> unweighted),DecisionTree,roc_auc,0.00018149392663067144,0.00628883856875253,3,2,5
+E1_unweighted,class weights (weighted -> unweighted),DecisionTree,precision,0.014183302325633407,0.027167871239859448,3,2,5
+E1_unweighted,class weights (weighted -> unweighted),DecisionTree,recall,-0.005880210007500275,0.03570102293480289,2,3,5
+E1_unweighted,class weights (weighted -> unweighted),DecisionTree,f1,0.005707978529317814,0.01305698387190512,3,2,5
+E1_unweighted,class weights (weighted -> unweighted),DecisionTree,balanced_accuracy,3.3122282106456955e-05,0.013200423065095978,3,2,5
+E1_unweighted,class weights (weighted -> unweighted),RandomForest,average_precision,0.0034225611116544875,0.003293073100576203,4,1,5
+E1_unweighted,class weights (weighted -> unweighted),RandomForest,roc_auc,-0.0006538004655766815,0.001158417534625666,1,4,5
+E1_unweighted,class weights (weighted -> unweighted),RandomForest,precision,-0.004811655910684998,0.011458516486681752,3,2,5
+E1_unweighted,class weights (weighted -> unweighted),RandomForest,recall,-0.009171756134147623,0.0053796385584903225,0,5,5
+E1_unweighted,class weights (weighted -> unweighted),RandomForest,f1,-0.00677781313865129,0.005666840569840262,0,5,5
+E1_unweighted,class weights (weighted -> unweighted),RandomForest,balanced_accuracy,-0.004889276125326236,0.002137374606011266,0,5,5
+E1_unweighted,class weights (weighted -> unweighted),CatBoost,average_precision,0.003178761977714517,0.004244057994196349,4,1,5
+E1_unweighted,class weights (weighted -> unweighted),CatBoost,roc_auc,0.00043531274118975284,0.0012249864219912897,3,2,5
+E1_unweighted,class weights (weighted -> unweighted),CatBoost,precision,0.015199192278735363,0.012357069626768961,4,1,5
+E1_unweighted,class weights (weighted -> unweighted),CatBoost,recall,-0.02426229508196722,0.047035183843748954,1,3,5
+E1_unweighted,class weights (weighted -> unweighted),CatBoost,f1,-0.002441725912203352,0.016472847560750195,3,2,5
+E1_unweighted,class weights (weighted -> unweighted),CatBoost,balanced_accuracy,-0.008307484629305395,0.01953029669311363,3,2,5
+E2_without_pagevalues,PageValues family removed,LogisticRegression,average_precision,-0.34619100175458367,0.026359014903782826,0,5,5
+E2_without_pagevalues,PageValues family removed,LogisticRegression,roc_auc,-0.1750770133377501,0.020785955730926755,0,5,5
+E2_without_pagevalues,PageValues family removed,LogisticRegression,precision,-0.32347021357265876,0.04298869755206729,0,5,5
+E2_without_pagevalues,PageValues family removed,LogisticRegression,recall,-0.14153219757848493,0.05536517593657203,0,5,5
+E2_without_pagevalues,PageValues family removed,LogisticRegression,f1,-0.2844109229443362,0.02767418689096972,0,5,5
+E2_without_pagevalues,PageValues family removed,LogisticRegression,balanced_accuracy,-0.16781689281898762,0.018441616072400066,0,5,5
+E2_without_pagevalues,PageValues family removed,DecisionTree,average_precision,-0.396860267073557,0.027391903715741444,0,5,5
+E2_without_pagevalues,PageValues family removed,DecisionTree,roc_auc,-0.18796002732519296,0.015381892711404858,0,5,5
+E2_without_pagevalues,PageValues family removed,DecisionTree,precision,-0.3389195144634674,0.04015042741029248,0,5,5
+E2_without_pagevalues,PageValues family removed,DecisionTree,recall,-0.1337019179256402,0.053288757475983606,0,5,5
+E2_without_pagevalues,PageValues family removed,DecisionTree,f1,-0.2854328947317882,0.016967357135176202,0,5,5
+E2_without_pagevalues,PageValues family removed,DecisionTree,balanced_accuracy,-0.16445078005559838,0.010828427228255989,0,5,5
+E2_without_pagevalues,PageValues family removed,RandomForest,average_precision,-0.3722808896449578,0.01647867385551671,0,5,5
+E2_without_pagevalues,PageValues family removed,RandomForest,roc_auc,-0.15531392837039965,0.013413000831595488,0,5,5
+E2_without_pagevalues,PageValues family removed,RandomForest,precision,-0.32022748741273277,0.046708922136703475,0,5,5
+E2_without_pagevalues,PageValues family removed,RandomForest,recall,-0.11471338262080785,0.05664616486152386,0,5,5
+E2_without_pagevalues,PageValues family removed,RandomForest,f1,-0.26358677609614317,0.03590476434520135,0,5,5
+E2_without_pagevalues,PageValues family removed,RandomForest,balanced_accuracy,-0.1413588267022019,0.024493035832466557,0,5,5
+E2_without_pagevalues,PageValues family removed,CatBoost,average_precision,-0.37702792863167184,0.015881255005840172,0,5,5
+E2_without_pagevalues,PageValues family removed,CatBoost,roc_auc,-0.15172056941604753,0.014269902294541757,0,5,5
+E2_without_pagevalues,PageValues family removed,CatBoost,precision,-0.2944803898500548,0.03313117829486792,0,5,5
+E2_without_pagevalues,PageValues family removed,CatBoost,recall,-0.1513382620807886,0.04905418915243946,0,5,5
+E2_without_pagevalues,PageValues family removed,CatBoost,f1,-0.25244577264404083,0.023786410725443446,0,5,5
+E2_without_pagevalues,PageValues family removed,CatBoost,balanced_accuracy,-0.14303820013336122,0.021762518745876838,0,5,5
+E3_view_A,nominal columns removed (view B -> A),LogisticRegression,average_precision,-0.006439779605002438,0.003374894393097473,0,5,5
+E3_view_A,nominal columns removed (view B -> A),LogisticRegression,roc_auc,-0.0011748439849674774,0.0012034081737032885,1,4,5
+E3_view_A,nominal columns removed (view B -> A),LogisticRegression,precision,-0.011706555699679422,0.014067496375426014,1,4,5
+E3_view_A,nominal columns removed (view B -> A),LogisticRegression,recall,0.011790421086467351,0.020678246253458123,3,2,5
+E3_view_A,nominal columns removed (view B -> A),LogisticRegression,f1,-0.0028011360101723335,0.00679875347904723,2,3,5
+E3_view_A,nominal columns removed (view B -> A),LogisticRegression,balanced_accuracy,0.0029817786488213426,0.0074046664526231775,3,2,5
+E3_view_A,nominal columns removed (view B -> A),DecisionTree,average_precision,-0.0016069045654373726,0.0020103137725776188,1,4,5
+E3_view_A,nominal columns removed (view B -> A),DecisionTree,roc_auc,-0.0024360618289325673,0.00357037001626494,1,4,5
+E3_view_A,nominal columns removed (view B -> A),DecisionTree,precision,0.007351627370569625,0.044507427550085715,1,4,5
+E3_view_A,nominal columns removed (view B -> A),DecisionTree,recall,0.0006428801028607767,0.038466047482230085,3,2,5
+E3_view_A,nominal columns removed (view B -> A),DecisionTree,f1,0.0043579975879542545,0.013674734444455194,3,2,5
+E3_view_A,nominal columns removed (view B -> A),DecisionTree,balanced_accuracy,0.0013524776543683448,0.01115773031251995,3,2,5
+E3_view_A,nominal columns removed (view B -> A),RandomForest,average_precision,-0.007321231902810976,0.005270387872280337,0,5,5
+E3_view_A,nominal columns removed (view B -> A),RandomForest,roc_auc,-0.002934662885603534,0.001318238685219452,0,5,5
+E3_view_A,nominal columns removed (view B -> A),RandomForest,precision,-0.019528887440511466,0.013330430228827364,0,5,5
+E3_view_A,nominal columns removed (view B -> A),RandomForest,recall,0.008522447230258235,0.010265288682427428,4,0,5
+E3_view_A,nominal columns removed (view B -> A),RandomForest,f1,-0.00793245205274724,0.004180723669498545,0,5,5
+E3_view_A,nominal columns removed (view B -> A),RandomForest,balanced_accuracy,0.0004986087401873229,0.002702214005487936,2,3,5
+E3_view_A,nominal columns removed (view B -> A),CatBoost,average_precision,-0.003144220303550882,0.004108216626155064,1,4,5
+E3_view_A,nominal columns removed (view B -> A),CatBoost,roc_auc,-0.003133440504239293,0.001822301585112892,0,5,5
+E3_view_A,nominal columns removed (view B -> A),CatBoost,precision,-0.0020973019044957077,0.014781857046016648,2,3,5
+E3_view_A,nominal columns removed (view B -> A),CatBoost,recall,-0.013093324761598635,0.01978170966779901,1,3,5
+E3_view_A,nominal columns removed (view B -> A),CatBoost,f1,-0.006253448653455784,0.005064116697001724,0,5,5
+E3_view_A,nominal columns removed (view B -> A),CatBoost,balanced_accuracy,-0.006000030080824637,0.006700548774616245,1,4,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,LogisticRegression,average_precision,0.00048275490310953904,0.0007450998310582062,3,1,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,LogisticRegression,roc_auc,6.84163939743021e-05,9.326629288202291e-05,4,0,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,LogisticRegression,precision,-0.006368584523378118,0.01342795281927803,2,3,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,LogisticRegression,recall,0.00853316189863922,0.018034842481941288,3,1,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,LogisticRegression,f1,-0.00021721339982849752,0.007063409267077879,2,3,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,LogisticRegression,balanced_accuracy,0.002688579463829699,0.0067570319832172005,4,1,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,DecisionTree,average_precision,0.0005747022942660162,0.0012337984380252857,3,1,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,DecisionTree,roc_auc,0.00015187209259632796,0.0008190655062566184,3,1,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,DecisionTree,precision,-0.000204457315940898,0.0244052331702713,2,1,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,DecisionTree,recall,0.005884495874852669,0.01141392942775346,2,0,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,DecisionTree,f1,0.002761556502976914,0.011443586718295536,2,1,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,DecisionTree,balanced_accuracy,0.0026378919739505013,0.0035889328040307504,3,0,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,RandomForest,average_precision,2.0467208736008047e-05,0.0026220690145800116,2,3,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,RandomForest,roc_auc,-0.00026759342835265266,0.0005151113756002414,2,3,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,RandomForest,precision,-0.008426974428776445,0.03945384418996521,1,4,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,RandomForest,recall,0.010457516339869289,0.0370021326513895,4,1,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,RandomForest,f1,-0.003394072026529682,0.00883215361022964,2,3,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,RandomForest,balanced_accuracy,0.002254720348889028,0.010662426411882527,4,1,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,CatBoost,average_precision,-0.0010059128720956378,0.002933876143230724,2,3,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,CatBoost,roc_auc,-0.0002496716957861578,0.001210427819884848,3,2,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,CatBoost,precision,0.017892388877070543,0.026953136757742496,4,1,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,CatBoost,recall,-0.026842387228115293,0.05990364326394229,2,3,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,CatBoost,f1,-0.0016050141364529092,0.016396771598890206,4,1,5
+R_fixed_stage4,Stage-4 fixed features instead of in-fold selection,CatBoost,balanced_accuracy,-0.008868380614841654,0.023049243667519155,2,3,5

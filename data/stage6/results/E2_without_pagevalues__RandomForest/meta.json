@@ -1,0 +1,11 @@
+{
+ "status": "ok",
+ "experiment": "E2_without_pagevalues",
+ "model": "RandomForest",
+ "seconds": 431.6,
+ "n_candidates": 12,
+ "selections_computed": 0,
+ "selections_cache_hits": 185,
+ "warnings": [],
+ "finished": "2026-12-12T21:58:42"
+}

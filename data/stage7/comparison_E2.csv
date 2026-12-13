@@ -1,0 +1,5 @@
+model,average_precision_mean,average_precision_std,f1_mean,f1_std,precision_mean,precision_std,recall_mean,recall_std,roc_auc_mean,roc_auc_std,balanced_accuracy_mean,balanced_accuracy_std,threshold_mean,threshold_std
+LogisticRegression,0.3244,0.0282,0.3882,0.02,0.2872,0.0135,0.6016,0.0564,0.745,0.0232,0.6624,0.0196,0.56,0.0122
+DecisionTree,0.3154,0.0161,0.3796,0.009,0.2835,0.0221,0.5826,0.0535,0.7322,0.0132,0.6531,0.0058,0.57,0.0255
+RandomForest,0.3801,0.0273,0.428,0.0166,0.3252,0.0189,0.631,0.0548,0.7787,0.0136,0.6934,0.0161,0.526,0.0219
+CatBoost,0.3744,0.0275,0.4294,0.0129,0.3376,0.0147,0.5911,0.026,0.7813,0.0149,0.6878,0.0101,0.576,0.0114

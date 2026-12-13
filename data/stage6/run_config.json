@@ -1,0 +1,113 @@
+{
+ "started": "2026-12-13T00:08:21",
+ "python": "3.12.10",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "cpu_count": 12,
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "sklearn": "1.10.0",
+  "catboost": "1.2.10"
+ },
+ "seeds": {
+  "global_seed": 42,
+  "outer_cv": "StratifiedKFold(5, shuffle, random_state=42)",
+  "inner_cv": "StratifiedKFold(3, shuffle, random_state=42+outer_fold)",
+  "selection_mi_rf": 42,
+  "classifiers": 42,
+  "candidate_sampling": 42
+ },
+ "tuning": {
+  "scoring": "average_precision",
+  "inner_splits": 3,
+  "max_candidates": 12
+ },
+ "threshold_policy": {
+  "data": "training portion only: out-of-fold predicted probabilities from CV (CV defined above)",
+  "criterion": "threshold maximising F1 on the pooled OOF probabilities (same rule for every model/experiment)",
+  "grid": "np.linspace(0.01, 0.99, 99)",
+  "when": "after hyper-parameters are fixed; threshold is part of the fitted model and is frozen before any test-set use",
+  "unbiased_validation": "for the Stage-7 comparison table, choose the threshold INSIDE each outer fold (nested: inner-CV OOF on the outer-training part) and score on the outer-validation part; the plain pooled-OOF threshold is reported only for the final model's operating point",
+  "test_set": "never used to choose or adjust the threshold"
+ },
+ "threshold_grid": [
+  0.01,
+  0.99,
+  99
+ ],
+ "selection_rule": {
+  "corr": 0.95,
+  "top_k": 20,
+  "rf_min_importance": 0.01,
+  "mi": "mutual_info_classif(random_state=42)",
+  "rf": "RandomForest(300, balanced, min_samples_leaf=3, random_state=42)"
+ },
+ "experiments": {
+  "R": {
+   "include_nominal": true,
+   "use_pagevalues": true,
+   "weighted": true
+  },
+  "E1_unweighted": {
+   "include_nominal": true,
+   "use_pagevalues": true,
+   "weighted": false
+  },
+  "E2_without_pagevalues": {
+   "include_nominal": true,
+   "use_pagevalues": false,
+   "weighted": true
+  },
+  "E3_view_A": {
+   "include_nominal": false,
+   "use_pagevalues": true,
+   "weighted": true
+  }
+ },
+ "reference": {
+  "include_nominal": true,
+  "use_pagevalues": true,
+  "weighted": true
+ },
+ "search_budget": {
+  "LogisticRegression": {
+   "grid_size": 4,
+   "evaluated": 4,
+   "mode": "exhaustive",
+   "coverage": 1.0,
+   "fits_per_experiment": 60
+  },
+  "DecisionTree": {
+   "grid_size": 12,
+   "evaluated": 12,
+   "mode": "exhaustive",
+   "coverage": 1.0,
+   "fits_per_experiment": 180
+  },
+  "RandomForest": {
+   "grid_size": 18,
+   "evaluated": 12,
+   "mode": "sampled",
+   "coverage": 0.667,
+   "fits_per_experiment": 180
+  },
+  "CatBoost": {
+   "grid_size": 27,
+   "evaluated": 12,
+   "mode": "sampled",
+   "coverage": 0.444,
+   "fits_per_experiment": 180
+  }
+ },
+ "candidate_counts": {
+  "LogisticRegression": 4,
+  "DecisionTree": 12,
+  "RandomForest": 12,
+  "CatBoost": 12
+ },
+ "n_train_rows": 9764,
+ "positive_rate_train": 0.15628840639082342,
+ "fold_plan_hash": "130c1be6f523",
+ "test_log_exists_at_start": false,
+ "note": "unequal search budgets: LR 4/4 exhaustive, DT 12/12 exhaustive, RF 12/18 sampled, CatBoost 12/27 sampled"
+}

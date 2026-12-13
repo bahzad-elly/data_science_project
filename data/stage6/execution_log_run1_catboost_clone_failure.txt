@@ -1,0 +1,188 @@
+[resume] R x LogisticRegression: already complete
+[start] R x DecisionTree  candidates=12  21:35:26
+[done ] R x DecisionTree  96.5s  warnings=0  AP mean=0.7122
+[start] R x RandomForest  candidates=12  21:37:03
+[done ] R x RandomForest  371.4s  warnings=0  AP mean=0.7524
+[start] R x CatBoost  candidates=12  21:43:14
+[FAILED] R x CatBoost: RuntimeError("Cannot clone object CatBoostClassifier(allow_writing_files=False, auto_class_weights='Balanced', cat_features=['VisitorType', 'Month', 'TrafficType', 'Region', 'Browser', 'OperatingSystems'], depth=6, eval_metric='AUC', iterations=500, l2_leaf_reg=3, learning_rate=0.05, loss_function='Logloss', random_seed=42, verbose=0), as the constructor either does not set or modifies parameter cat_features")
+Traceback (most recent call last):
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\src\stage6_run.py", line 96, in main
+    warnings=summarize_warnings(wl), finished=datetime.datetime.now().isoformat(timespec="seconds"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\src\stage6_run.py", line 69, in run_pair
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\src\nested_cv.py", line 87, in run_nested
+    frozen = tune_and_freeze(make_pipeline, X.iloc[tr], y.iloc[tr], k, candidates, prob_metric, sel_log, tag)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\src\nested_cv.py", line 56, in tune_and_freeze
+    est = clone(make_pipeline()).set_params(**cand)
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 96, in clone
+    return estimator.__sklearn_clone__()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 445, in __sklearn_clone__
+    return _clone_parametrized(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 129, in _clone_parametrized
+    new_object_params[name] = clone(param, safe=False)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 97, in clone
+    return _clone_parametrized(estimator, safe=safe)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 107, in _clone_parametrized
+    return estimator_type([clone(e, safe=safe) for e in estimator])
+                           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 97, in clone
+    return _clone_parametrized(estimator, safe=safe)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 107, in _clone_parametrized
+    return estimator_type([clone(e, safe=safe) for e in estimator])
+                           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 97, in clone
+    return _clone_parametrized(estimator, safe=safe)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 151, in _clone_parametrized
+    raise RuntimeError(
+RuntimeError: Cannot clone object CatBoostClassifier(allow_writing_files=False, auto_class_weights='Balanced', cat_features=['VisitorType', 'Month', 'TrafficType', 'Region', 'Browser', 'OperatingSystems'], depth=6, eval_metric='AUC', iterations=500, l2_leaf_reg=3, learning_rate=0.05, loss_function='Logloss', random_seed=42, verbose=0), as the constructor either does not set or modifies parameter cat_features
+
+[start] E1_unweighted x LogisticRegression  candidates=4  21:43:14
+[done ] E1_unweighted x LogisticRegression  11.6s  warnings=65  AP mean=0.6909
+[start] E1_unweighted x DecisionTree  candidates=12  21:43:26
+[done ] E1_unweighted x DecisionTree  29.6s  warnings=0  AP mean=0.7102
+[start] E1_unweighted x RandomForest  candidates=12  21:43:55
+[done ] E1_unweighted x RandomForest  358.2s  warnings=0  AP mean=0.7558
+[start] E1_unweighted x CatBoost  candidates=12  21:49:54
+[FAILED] E1_unweighted x CatBoost: RuntimeError("Cannot clone object CatBoostClassifier(allow_writing_files=False, cat_features=['VisitorType', 'Month', 'TrafficType', 'Region', 'Browser', 'OperatingSystems'], depth=6, eval_metric='AUC', iterations=500, l2_leaf_reg=3, learning_rate=0.05, loss_function='Logloss', random_seed=42, verbose=0), as the constructor either does not set or modifies parameter cat_features")
+Traceback (most recent call last):
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\src\stage6_run.py", line 96, in main
+    warnings=summarize_warnings(wl), finished=datetime.datetime.now().isoformat(timespec="seconds"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\src\stage6_run.py", line 69, in run_pair
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\src\nested_cv.py", line 87, in run_nested
+    frozen = tune_and_freeze(make_pipeline, X.iloc[tr], y.iloc[tr], k, candidates, prob_metric, sel_log, tag)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\src\nested_cv.py", line 56, in tune_and_freeze
+    est = clone(make_pipeline()).set_params(**cand)
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 96, in clone
+    return estimator.__sklearn_clone__()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 445, in __sklearn_clone__
+    return _clone_parametrized(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 129, in _clone_parametrized
+    new_object_params[name] = clone(param, safe=False)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 97, in clone
+    return _clone_parametrized(estimator, safe=safe)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 107, in _clone_parametrized
+    return estimator_type([clone(e, safe=safe) for e in estimator])
+                           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 97, in clone
+    return _clone_parametrized(estimator, safe=safe)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 107, in _clone_parametrized
+    return estimator_type([clone(e, safe=safe) for e in estimator])
+                           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 97, in clone
+    return _clone_parametrized(estimator, safe=safe)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 151, in _clone_parametrized
+    raise RuntimeError(
+RuntimeError: Cannot clone object CatBoostClassifier(allow_writing_files=False, cat_features=['VisitorType', 'Month', 'TrafficType', 'Region', 'Browser', 'OperatingSystems'], depth=6, eval_metric='AUC', iterations=500, l2_leaf_reg=3, learning_rate=0.05, loss_function='Logloss', random_seed=42, verbose=0), as the constructor either does not set or modifies parameter cat_features
+
+[start] E2_without_pagevalues x LogisticRegression  candidates=4  21:49:54
+[done ] E2_without_pagevalues x LogisticRegression  63.7s  warnings=65  AP mean=0.3264
+[start] E2_without_pagevalues x DecisionTree  candidates=12  21:50:57
+[done ] E2_without_pagevalues x DecisionTree  32.7s  warnings=0  AP mean=0.3154
+[start] E2_without_pagevalues x RandomForest  candidates=12  21:51:30
+[done ] E2_without_pagevalues x RandomForest  431.6s  warnings=0  AP mean=0.3801
+[start] E2_without_pagevalues x CatBoost  candidates=12  21:58:42
+[FAILED] E2_without_pagevalues x CatBoost: RuntimeError("Cannot clone object CatBoostClassifier(allow_writing_files=False, auto_class_weights='Balanced', cat_features=['VisitorType', 'Month', 'TrafficType', 'Region', 'Browser', 'OperatingSystems'], depth=6, eval_metric='AUC', iterations=500, l2_leaf_reg=3, learning_rate=0.05, loss_function='Logloss', random_seed=42, verbose=0), as the constructor either does not set or modifies parameter cat_features")
+Traceback (most recent call last):
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\src\stage6_run.py", line 96, in main
+    warnings=summarize_warnings(wl), finished=datetime.datetime.now().isoformat(timespec="seconds"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\src\stage6_run.py", line 69, in run_pair
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\src\nested_cv.py", line 87, in run_nested
+    frozen = tune_and_freeze(make_pipeline, X.iloc[tr], y.iloc[tr], k, candidates, prob_metric, sel_log, tag)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\src\nested_cv.py", line 56, in tune_and_freeze
+    est = clone(make_pipeline()).set_params(**cand)
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 96, in clone
+    return estimator.__sklearn_clone__()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 445, in __sklearn_clone__
+    return _clone_parametrized(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 129, in _clone_parametrized
+    new_object_params[name] = clone(param, safe=False)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 97, in clone
+    return _clone_parametrized(estimator, safe=safe)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 107, in _clone_parametrized
+    return estimator_type([clone(e, safe=safe) for e in estimator])
+                           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 97, in clone
+    return _clone_parametrized(estimator, safe=safe)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 107, in _clone_parametrized
+    return estimator_type([clone(e, safe=safe) for e in estimator])
+                           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 97, in clone
+    return _clone_parametrized(estimator, safe=safe)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 151, in _clone_parametrized
+    raise RuntimeError(
+RuntimeError: Cannot clone object CatBoostClassifier(allow_writing_files=False, auto_class_weights='Balanced', cat_features=['VisitorType', 'Month', 'TrafficType', 'Region', 'Browser', 'OperatingSystems'], depth=6, eval_metric='AUC', iterations=500, l2_leaf_reg=3, learning_rate=0.05, loss_function='Logloss', random_seed=42, verbose=0), as the constructor either does not set or modifies parameter cat_features
+
+[start] E3_view_A x LogisticRegression  candidates=4  21:58:42
+[done ] E3_view_A x LogisticRegression  8.6s  warnings=65  AP mean=0.6661
+[start] E3_view_A x DecisionTree  candidates=12  21:58:50
+[done ] E3_view_A x DecisionTree  25.6s  warnings=0  AP mean=0.7106
+[start] E3_view_A x RandomForest  candidates=12  21:59:16
+[done ] E3_view_A x RandomForest  550.6s  warnings=0  AP mean=0.7450
+[start] E3_view_A x CatBoost  candidates=12  22:08:27
+[FAILED] E3_view_A x CatBoost: RuntimeError("Cannot clone object CatBoostClassifier(allow_writing_files=False, auto_class_weights='Balanced', cat_features=[], depth=6, eval_metric='AUC', iterations=500, l2_leaf_reg=3, learning_rate=0.05, loss_function='Logloss', random_seed=42, verbose=0), as the constructor either does not set or modifies parameter cat_features")
+Traceback (most recent call last):
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\src\stage6_run.py", line 96, in main
+    warnings=summarize_warnings(wl), finished=datetime.datetime.now().isoformat(timespec="seconds"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\src\stage6_run.py", line 69, in run_pair
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\src\nested_cv.py", line 87, in run_nested
+    frozen = tune_and_freeze(make_pipeline, X.iloc[tr], y.iloc[tr], k, candidates, prob_metric, sel_log, tag)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\src\nested_cv.py", line 56, in tune_and_freeze
+    est = clone(make_pipeline()).set_params(**cand)
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 96, in clone
+    return estimator.__sklearn_clone__()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 445, in __sklearn_clone__
+    return _clone_parametrized(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 129, in _clone_parametrized
+    new_object_params[name] = clone(param, safe=False)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 97, in clone
+    return _clone_parametrized(estimator, safe=safe)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 107, in _clone_parametrized
+    return estimator_type([clone(e, safe=safe) for e in estimator])
+                           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 97, in clone
+    return _clone_parametrized(estimator, safe=safe)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 107, in _clone_parametrized
+    return estimator_type([clone(e, safe=safe) for e in estimator])
+                           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 97, in clone
+    return _clone_parametrized(estimator, safe=safe)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\OneDrive\Desktop\data_science_project\.venv\Lib\site-packages\sklearn\base.py", line 151, in _clone_parametrized
+    raise RuntimeError(
+RuntimeError: Cannot clone object CatBoostClassifier(allow_writing_files=False, auto_class_weights='Balanced', cat_features=[], depth=6, eval_metric='AUC', iterations=500, l2_leaf_reg=3, learning_rate=0.05, loss_function='Logloss', random_seed=42, verbose=0), as the constructor either does not set or modifies parameter cat_features
+
+FAILURES: [('R', 'CatBoost', 'RuntimeError("Cannot clone object CatBoostClassifier(allow_writing_files=False, auto_class_weights=\'Balanced\', cat_features=[\'VisitorType\', \'Month\', \'TrafficType\', \'Region\', \'Browser\', \'OperatingSystems\'], depth=6, eval_metric=\'AUC\', iterations=500, l2_leaf_reg=3, learning_rate=0.05, loss_function=\'Logloss\', random_seed=42, verbose=0), as the constructor either does not set or modifies parameter cat_features")'), ('E1_unweighted', 'CatBoost', 'RuntimeError("Cannot clone object CatBoostClassifier(allow_writing_files=False, cat_features=[\'VisitorType\', \'Month\', \'TrafficType\', \'Region\', \'Browser\', \'OperatingSystems\'], depth=6, eval_metric=\'AUC\', iterations=500, l2_leaf_reg=3, learning_rate=0.05, loss_function=\'Logloss\', random_seed=42, verbose=0), as the constructor either does not set or modifies parameter cat_features")'), ('E2_without_pagevalues', 'CatBoost', 'RuntimeError("Cannot clone object CatBoostClassifier(allow_writing_files=False, auto_class_weights=\'Balanced\', cat_features=[\'VisitorType\', \'Month\', \'TrafficType\', \'Region\', \'Browser\', \'OperatingSystems\'], depth=6, eval_metric=\'AUC\', iterations=500, l2_leaf_reg=3, learning_rate=0.05, loss_function=\'Logloss\', random_seed=42, verbose=0), as the constructor either does not set or modifies parameter cat_features")'), ('E3_view_A', 'CatBoost', 'RuntimeError("Cannot clone object CatBoostClassifier(allow_writing_files=False, auto_class_weights=\'Balanced\', cat_features=[], depth=6, eval_metric=\'AUC\', iterations=500, l2_leaf_reg=3, learning_rate=0.05, loss_function=\'Logloss\', random_seed=42, verbose=0), as the constructor either does not set or modifies parameter cat_features")')]

@@ -1,0 +1,6 @@
+[resume] R_fixed_stage4 x LogisticRegression: already complete
+[resume] R_fixed_stage4 x DecisionTree: already complete
+[resume] R_fixed_stage4 x RandomForest: already complete
+[start] R_fixed_stage4 x CatBoost  candidates=12  18:28:40
+[done ] R_fixed_stage4 x CatBoost  3403.4s  warnings=0  AP mean=0.7504
+FAILURES: none

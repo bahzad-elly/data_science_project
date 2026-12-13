@@ -1,0 +1,11 @@
+{
+ "status": "ok",
+ "experiment": "E1_unweighted",
+ "model": "DecisionTree",
+ "seconds": 29.6,
+ "n_candidates": 12,
+ "selections_computed": 0,
+ "selections_cache_hits": 185,
+ "warnings": [],
+ "finished": "2026-12-12T21:43:55"
+}

@@ -1,0 +1,11 @@
+{
+ "status": "ok",
+ "experiment": "E3_view_A",
+ "model": "CatBoost",
+ "seconds": 601.3,
+ "n_candidates": 12,
+ "selections_computed": 0,
+ "selections_cache_hits": 185,
+ "warnings": [],
+ "finished": "2026-12-13T02:47:15"
+}

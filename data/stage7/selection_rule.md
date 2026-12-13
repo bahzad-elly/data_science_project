@@ -1,0 +1,7 @@
+# Stage 7 model-selection rule (written BEFORE the final model was chosen and BEFORE any test-set access)
+Date written: 2026-12-13. Evidence allowed: training-portion validation results only (outer-CV folds of Stage 6; Logistic Regression from the extended-C audit run).
+1. Primary scenario: E2 (PageValues family removed). R (with PageValues) and E4 (also without ExitRates/BounceRates) are secondary/supplementary and are NOT used to pick the winner; they are used only as a consistency check.
+2. Primary metric: mean Average Precision over the 5 identical outer folds; paired fold-wise differences are the comparison unit.
+3. Two models are "practically tied" if the absolute mean paired AP difference is < 0.01 (about one third of the fold-to-fold sd of AP, ~0.027) or the leader does not lead in all 5 folds with a mean difference above its own paired sd.
+4. Among tied models, decide in this order: (a) ROC-AUC, (b) F1 / precision-recall balance at the chosen thresholds, (c) stability of the frozen hyper-parameters and thresholds across folds, (d) practical cost (tuning/training time, dependencies), (e) interpretability. A numerically negligible lead on one metric alone does not decide.
+5. The selected model's configuration is then fixed by tuning on the full training portion only (inner CV, same candidate list/grid, same threshold rule), refit on the full training portion, and evaluated once on the test set. No change after seeing test results.

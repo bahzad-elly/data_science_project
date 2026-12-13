@@ -1,0 +1,7 @@
+[start] R_fixed_stage4 x LogisticRegression  candidates=4  02:47:24
+[done ] R_fixed_stage4 x LogisticRegression  8.7s  warnings=65  AP mean=0.6730
+[start] R_fixed_stage4 x DecisionTree  candidates=12  02:47:32
+[done ] R_fixed_stage4 x DecisionTree  20.7s  warnings=0  AP mean=0.7128
+[start] R_fixed_stage4 x RandomForest  candidates=12  02:47:53
+[done ] R_fixed_stage4 x RandomForest  343.0s  warnings=0  AP mean=0.7524
+[start] R_fixed_stage4 x CatBoost  candidates=12  02:53:37

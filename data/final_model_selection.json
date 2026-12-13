@@ -1,0 +1,8 @@
+{
+ "model": "RandomForest",
+ "selected_from": "validation",
+ "scenario": "E2_without_pagevalues",
+ "rule": "data/stage7/selection_rule.md",
+ "config": "data/stage7/final_config.json",
+ "written": "2026-12-13T21:17:50"
+}
