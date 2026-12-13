@@ -282,11 +282,26 @@ def _cols(pred):
     return lambda X: [c for c in X.columns if pred(c)]
 
 
+class ColumnKind:
+    """Picklable column selector for the in-fold ColumnTransformer (Stage 8 fix: it replaces the three lambdas that made the
+    fitted pipeline impossible to serialise). Behaviour is identical to the former lambdas: kind 'num' = not nominal and not
+    binary, 'bin' = not nominal and binary, 'nom' = nominal."""
+    def __init__(self, kind):
+        self.kind = kind
+
+    def __call__(self, X):
+        if self.kind == "num":
+            return [c for c in X.columns if c not in NOMINAL and not is_binary(c)]
+        if self.kind == "bin":
+            return [c for c in X.columns if c not in NOMINAL and is_binary(c)]
+        return [c for c in X.columns if c in NOMINAL]
+
+
 def _infold_preprocessor(scale):
     return ColumnTransformer([
-        ("num", StandardScaler() if scale else "passthrough", _cols(lambda c: c not in NOMINAL and not is_binary(c))),
-        ("bin", "passthrough", _cols(lambda c: c not in NOMINAL and is_binary(c))),
-        ("nom", _ohe(), _cols(lambda c: c in NOMINAL)),
+        ("num", StandardScaler() if scale else "passthrough", ColumnKind("num")),
+        ("bin", "passthrough", ColumnKind("bin")),
+        ("nom", _ohe(), ColumnKind("nom")),
     ], verbose_feature_names_out=False)
 
 

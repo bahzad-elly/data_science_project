@@ -1,0 +1,28 @@
+PASS: tab renders: Overview
+PASS: tab renders: Data & EDA
+PASS: tab renders: Features
+PASS: tab renders: Model comparison (CV)
+PASS: tab renders: E2 / R / E4
+PASS: tab renders: Final test result
+PASS: tab renders: Predict
+PASS: tab renders: Limitations
+PASS: comparison chart: E2 - without PageValues (PRIMARY)
+PASS: comparison chart: R - with PageValues (secondary)
+PASS: comparison chart: E4 - without PageValues, ExitRates, BounceRates (supplementary)
+PASS: EDA figure: Target distribution (01_target.png)
+PASS: EDA figure: Purchase rate by month (02_month.png)
+PASS: EDA figure: Purchase rate by visitor type (03_visitor.png)
+PASS: EDA figure: Correlation matrix (04_corr.png)
+PASS: EDA figure: Features by class (05_boxplots.png)
+PASS: EDA figure: Stage 4 feature ranking (06_feature_importance.png)
+PASS: default input scores 0.343
+PASS: examples score (0.735, 0.349)
+PASS: invalid text rejected
+PASS: rate > 1 rejected
+PASS: negative count rejected
+PASS: fractional count rejected
+PASS: duration without pages rejected
+PASS: out-of-range value warns
+PASS: unknown month rejected
+PASS: test confusion matrix = 1488/571/125/257
+PASS: displayed test metrics match Stage 7

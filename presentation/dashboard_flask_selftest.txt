@@ -1,0 +1,52 @@
+PASS: home page renders
+PASS: section present: overview
+PASS: section present: requirements
+PASS: section present: eda
+PASS: section present: features
+PASS: section present: model
+PASS: section present: comparison
+PASS: section present: scenarios
+PASS: section present: final
+PASS: section present: predict
+PASS: section present: limits
+PASS: confusion cell tn = 1,488 shown
+PASS: confusion cell fp = 571 shown
+PASS: confusion cell fn = 125 shown
+PASS: confusion cell tp = 257 shown
+PASS: final test value 0.373 shown
+PASS: final test value 0.786 shown
+PASS: final test value 0.425 shown
+PASS: final test value 0.310 shown
+PASS: final test value 0.673 shown
+PASS: calibration warning present
+PASS: real-time limitation present
+PASS: chart served: class_dist
+PASS: chart served: cv_E2
+PASS: chart served: cv_R
+PASS: chart served: cv_E4
+PASS: chart served: scenarios
+PASS: chart served: importance
+PASS: chart served: test_curves
+PASS: chart served: test_confusion
+PASS: chart served: cv_vs_test
+PASS: EDA figure served: 01_target.png
+PASS: EDA figure served: 02_month.png
+PASS: EDA figure served: 03_visitor.png
+PASS: EDA figure served: 04_corr.png
+PASS: EDA figure served: 05_boxplots.png
+PASS: EDA figure served: 06_feature_importance.png
+PASS: figure route rejects other files
+PASS: valid prediction score 0.3429
+PASS: example sessions score (0.349, 0.735)
+PASS: invalid input rejected: text
+PASS: invalid input rejected: rate>1
+PASS: invalid input rejected: negative
+PASS: invalid input rejected: fraction
+PASS: invalid input rejected: time without pages
+PASS: invalid input rejected: bad month
+PASS: invalid input rejected: empty
+PASS: invalid input rejected: nan
+PASS: out-of-range value gives a warning
+PASS: non-JSON request rejected without crash
+PASS: saved test results equal the Stage 7 values
+PASS: test-access log unchanged (single Stage 7 access)

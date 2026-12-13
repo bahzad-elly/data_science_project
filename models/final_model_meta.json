@@ -1,0 +1,182 @@
+{
+ "model": "RandomForest",
+ "scenario": "E2_without_pagevalues",
+ "threshold": 0.45,
+ "hyperparameters": {
+  "clf__n_estimators": 500,
+  "clf__max_depth": null,
+  "clf__min_samples_leaf": 5
+ },
+ "n_train": 9764,
+ "positive_rate_train": 0.15628840639082342,
+ "selected_features": [
+  "ExitRates",
+  "log_ProductRelated_Duration",
+  "ProductRelated_Duration",
+  "BounceExitGap",
+  "BounceRates",
+  "AvgTimePerPage",
+  "ProductTimeShare",
+  "ProductPageShare",
+  "ProductRelated",
+  "Season_Autumn",
+  "Administrative",
+  "log_Administrative_Duration",
+  "Administrative_Duration",
+  "IsReturning",
+  "Season_Spring",
+  "IsNov",
+  "TrafficGroup_T2",
+  "log_Informational_Duration",
+  "TrafficGroup_T3",
+  "Month_May",
+  "Informational_Duration"
+ ],
+ "n_selected": 21,
+ "input_columns": [
+  "Administrative",
+  "Administrative_Duration",
+  "Informational",
+  "Informational_Duration",
+  "ProductRelated",
+  "ProductRelated_Duration",
+  "BounceRates",
+  "ExitRates",
+  "PageValues",
+  "SpecialDay",
+  "Month",
+  "OperatingSystems",
+  "Browser",
+  "Region",
+  "TrafficType",
+  "VisitorType",
+  "Weekend"
+ ],
+ "categorical_levels": {
+  "VisitorType": [
+   "New_Visitor",
+   "Other",
+   "Returning_Visitor"
+  ],
+  "Month": [
+   "Aug",
+   "Dec",
+   "Feb",
+   "Jul",
+   "Jun",
+   "Mar",
+   "May",
+   "Nov",
+   "Oct",
+   "Sep"
+  ],
+  "TrafficType": [
+   "1",
+   "10",
+   "11",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "2",
+   "20",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "Region": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "Browser": [
+   "1",
+   "10",
+   "11",
+   "12",
+   "13",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "OperatingSystems": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8"
+  ]
+ },
+ "numeric_ranges": {
+  "Administrative": [
+   0.0,
+   27.0
+  ],
+  "Administrative_Duration": [
+   0.0,
+   3398.75
+  ],
+  "Informational": [
+   0.0,
+   24.0
+  ],
+  "Informational_Duration": [
+   0.0,
+   2549.375
+  ],
+  "ProductRelated": [
+   0.0,
+   705.0
+  ],
+  "ProductRelated_Duration": [
+   0.0,
+   63973.52223
+  ],
+  "BounceRates": [
+   0.0,
+   0.2
+  ],
+  "ExitRates": [
+   0.0,
+   0.2
+  ],
+  "PageValues": [
+   0.0,
+   361.7637419
+  ],
+  "SpecialDay": [
+   0.0,
+   1.0
+  ],
+  "Weekend": [
+   0.0,
+   1.0
+  ]
+ },
+ "sklearn": "1.10.0",
+ "python": "3.12.10",
+ "built": "2026-12-13T22:47:51",
+ "train_pred_mean": 0.3466901488601686,
+ "note": "Rebuilt from frozen config on the training portion only; test set not accessed."
+}

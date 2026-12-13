@@ -693,3 +693,49 @@ Code created: `src/stage7_e4_run.py`, `src/stage7_compare.py`, `src/stage7_table
 Modified: this report only (Stage 6 end-note earlier; Stage 7 sections appended). Not modified: Stage 1–6 outputs, `data/stage6/`, `data/stage6_audit/`, `data/search_candidates.json`, `src/step5_models.py`, `src/feature_pool.py`, `src/nested_cv.py`.
 
 **Stage 7 is complete. Final model: Random Forest (scenario E2, without PageValues). Stage 8 / dashboard not started.**
+
+---
+
+## Stages 8–10 — Dashboard, Results/Visualisation, Final Presentation
+
+Date: 2026-12-13. No Stage 1–7 result was changed; no hyper-parameter was tuned; the test set was **not** opened again (`data/test_set_access_log.txt` still reads `RandomForest`, single access from Stage 7).
+
+### 8.1 Audit of Stage 1–7 artifacts (verified, not assumed)
+- `data/final_model_selection.json` → model RandomForest, selected_from validation, scenario E2; frozen configuration in `data/stage7/final_config.json` (500 trees, max_depth None, min_samples_leaf 5, threshold 0.45, 21 selected features).
+- `data/stage7/test_results.json` and `test_predictions.csv` re-checked: the confusion matrix recomputed from the predictions is TN 1,488 / FP 571 / FN 125 / TP 257; AP 0.373, ROC-AUC 0.786, F1 0.425, precision 0.310, recall 0.673 — equal to the values quoted in the brief and in Stage 7.
+- Validation tables (`comparison_{E2,R,E4}.csv`, confusion matrices, paired comparisons) exist and were reused unchanged by the dashboard and slides.
+- Saved figures reused: `figures/01–06`, `data/stage7/*.png`. Test PR/ROC curves are redrawn from the saved test predictions (no re-scoring).
+
+### 8.2 Model persistence — defect and fix
+- *Cause:* the in-fold pipeline's `ColumnTransformer` used three lambda column selectors (`_cols(lambda c: …)` in `src/step5_models.py`), which cannot be pickled (Stage 7's attempt to save the fitted model failed for this reason).
+- *Fix:* a picklable class `ColumnKind("num"|"bin"|"nom")` with exactly the same logic replaces the lambdas (`step5_models._infold_preprocessor`). This is the only change to an earlier-stage code file; it changes no behaviour.
+- *Evidence that behaviour is unchanged:* re-running the Stage 6/7 validation refit for Random Forest in scenario E2 with the modified code reproduces the saved Average Precision of all 5 outer folds exactly (max |ΔAP| = 0.0).
+- *Rebuild:* `src/build_final_model.py` reads the frozen configuration, fits the pipeline on the 9,764 training rows only (no tuning, no test access), asserts that the 21 selected features equal the frozen list and that hyper-parameters equal (500, None, 5), checks that a second fit gives identical predictions, saves `models/final_random_forest.joblib` (13 MB), reloads it and confirms identical predictions, and writes `models/final_model_meta.json` and `models/final_model_feature_importance.csv`.
+- *Limit of the verification:* Stage 7 did not save the model it used on the test set, and re-scoring the test set to compare would be a second test evaluation, which I did not do. Equivalence to the Stage 7 model therefore rests on determinism (fixed seeds), identical configuration and identical selected features, not on a bit-wise comparison of test predictions.
+
+### 8.3 Dashboard (Stage 8) and visualisations (Stage 9)
+`src/dashboard.py` — Tkinter with embedded matplotlib (no new dependency; Pillow is a matplotlib dependency). Eight tabs (Overview, Data & EDA, Features, Model comparison (CV), E2/R/E4, Final test result, Predict, Limitations). All numbers are read from saved files; each chart has a title, labelled axes and a short explanation; CV results and final test results are separated and labelled. The prediction tab loads the frozen model, validates inputs (numbers, ranges, whole numbers, duration without pages, unknown categories) and reports a model **score** (explicitly not a calibrated probability) and the decision at the frozen threshold 0.45, with test-set context (precision 0.31, recall 0.67) and the limits (completed sessions only, no live validation, PageValues not an input). PageValues is set to 0 internally and ignored by the pipeline (the E2 pool drops it before selection).
+Corrections made while testing the dashboard (visual QA with screenshots): DPI awareness and window sizing; explanatory text placed so that it is not cut off; EDA captions corrected to describe the saved figures accurately (04 = correlation matrix, 05 = box-plots of PageValues/ProductRelated_Duration/ExitRates); a note is shown when the inputs came from a training example.
+
+### 8.4 Presentation materials (Stage 10)
+`src/make_presentation.py` builds `presentation/Final_Presentation.pptx` (17 slides with speaker notes; charts drawn from the saved CSV/JSON; dashboard screenshots from the self-test), installed `python-pptx` (needed only for building the slides). Also: `presentation/Speaking_Guide.md`, `presentation/Instructor_QA.md` (28 questions), `reports/Random_Forest_Explained.md`, `reports/Dashboard_Demo_Guide.md`, `reports/Final_Project_Report.md` (all ten instructor requirements). Slides were exported through PowerPoint and inspected for overflow.
+
+### 8.5 Tests performed
+| Test | Result |
+|---|---|
+| Model rebuild assertions (features, hyper-parameters, determinism, reload) | pass |
+| RF E2 validation reproduction after the `ColumnKind` change | exact (ΔAP = 0) |
+| Dashboard self-test (`--selftest`): 8 tabs render, 3 comparison scenarios, 6 EDA figures, default/example predictions, 7 invalid or out-of-range inputs, displayed test metrics and confusion matrix equal Stage 7 values | 28 pass, 0 fail |
+| Test-set log unchanged | `RandomForest` (single access) |
+| PowerPoint export of all 17 slides, visual check | no overflow; layout acceptable |
+
+### 8.6 Remaining limitations (unchanged, all displayed in the dashboard)
+PageValues / ExitRates / BounceRates availability unresolved; completed-session data only; uncalibrated scores; Random Forest ≈ CatBoost; unequal search budgets; Stage 3 EDA label exposure of all rows including test rows; one shop, about 10 months. Not done: real-time validation, probability calibration, cost-based threshold, time-based validation.
+
+### 8.7 Dashboard rebuilt with Flask (requested after the first delivery)
+You asked for a Flask dashboard with a more attractive UI that also explains what the teacher required. Delivered as `src/dashboard_flask.py` (+ `src/web_charts.py`, `src/web/templates/index.html`, `src/web/static/style.css`, `src/web/static/app.js`); Flask 3.1.3 was installed (the only new dependency; the presentation builder also needs `python-pptx`). The earlier Tkinter dashboard `src/dashboard.py` is kept unchanged as an alternative.
+- Ten sections: Overview, **Teacher requirements** (each of the ten instructor requirements with the original wording, what was done and where to see it), Data & EDA, Features, The model (Random Forest mechanics and formulas), Model comparison (E2/R/E4 buttons), E2·R·E4, Final test result, Predict, Limitations.
+- Design: sidebar navigation, KPI cards, one blue accent on a light background, badges that separate CROSS-VALIDATION from FINAL TEST and PRIMARY/SECONDARY/SUPPLEMENTARY scenarios. The instructor asked for a *simple* design without unnecessary colours; the page therefore uses a single accent colour, no animation beyond a short fade, and no external libraries or internet access (charts are PNGs drawn with matplotlib from saved outputs, started once at launch).
+- Same scientific content as before: all numbers come from saved files; the prediction page loads the frozen model, validates input on the server (numbers, ranges, whole numbers, duration without pages, unknown categories, NaN, non-JSON requests), shows a score (not a probability) with the 0.45 decision and the test-set context; the example buttons read only training rows.
+- Tests: `python src/dashboard_flask.py --selftest` → 52 PASS, 0 FAIL (all sections present, displayed test metrics and confusion cells equal the Stage 7 values, all charts and EDA figures served, a figure route that rejects other files, valid and 8 kinds of invalid predictions, out-of-range warning, test-access log unchanged = `RandomForest`). Visual check with headless Edge screenshots of every section (`presentation/screenshots_web/`); two issues found and fixed (a chart legend overlapping bars; long unrounded numbers in the example form). Slide 14 of the presentation now shows the Flask dashboard.
+- Launch: `.venv\Scripts\python.exe src\dashboard_flask.py` (opens http://127.0.0.1:5000).

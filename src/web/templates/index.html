@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online Shoppers Purchase Intention · Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<nav class="side">
+  <div class="brand"><b>Shoppers Intent</b><span>Purchase-intention prediction</span></div>
+  <a href="#overview" data-s="overview"><i>1</i>Overview</a>
+  <a href="#requirements" data-s="requirements"><i>2</i>Teacher requirements</a>
+  <a href="#eda" data-s="eda"><i>3</i>Data &amp; EDA</a>
+  <a href="#features" data-s="features"><i>4</i>Features</a>
+  <a href="#model" data-s="model"><i>5</i>The model</a>
+  <a href="#comparison" data-s="comparison"><i>6</i>Model comparison</a>
+  <a href="#scenarios" data-s="scenarios"><i>7</i>E2 · R · E4</a>
+  <a href="#final" data-s="final"><i>8</i>Final test result</a>
+  <a href="#predict" data-s="predict"><i>9</i>Predict a session</a>
+  <a href="#limits" data-s="limits"><i>10</i>Limitations</a>
+  <div class="foot">Final model: Random Forest<br>Scenario E2 (no PageValues) · threshold 0.45<br>Test set opened once.</div>
+</nav>
+<main>
+
+<!-- 1 OVERVIEW -->
+<section id="overview">
+  <span class="eyebrow">Online Shoppers Purchasing Intention</span>
+  <h1>Will this shopping session end in a purchase?</h1>
+  <p class="lede">A binary classification project: from the summary of a completed online-shopping session (pages viewed, time spent, bounce and exit rates, month, visitor type …) the final <b>Random Forest</b> estimates whether the session ended in a purchase.</p>
+  <div class="grid g5">
+    {% for k in kpis %}<div class="kpi"><div class="n">{{ k.name }}</div><div class="v">{{ k.test }}</div><div class="s">test · CV {{ k.cv }}</div></div>{% endfor %}
+  </div>
+  <p class="caption"><span class="badge b-test">FINAL TEST</span> Single evaluation on {{ "{:,}".format(T.n_test) }} held-out sessions ({{ "{:,}".format(T.tp + T.fn) }} buyers) at threshold {{ T.threshold }}. Small text = cross-validation estimate (training portion) for comparison.</p>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h2>The data</h2><img class="chart" src="{{ url_for('static', filename='charts/class_dist.png') }}" alt="Class distribution of the cleaned data">
+      <p class="caption">Only about 1 session in 6.4 is a purchase, so accuracy would be misleading. Whole cleaned data set (train + test rows), descriptive only.</p></div>
+    <div class="card"><h2>Three scenarios</h2>
+      <p><span class="badge b-pri">PRIMARY</span> <b>E2</b> — PageValues removed. Used for all conclusions, because PageValues may not exist when a prediction is needed.</p>
+      <p><span class="badge b-sec">SECONDARY</span> <b>R</b> — with PageValues. Only valid if PageValues is available; not presented as real-world performance.</p>
+      <p><span class="badge b-sup">SUPPLEMENTARY</span> <b>E4</b> — PageValues, ExitRates and BounceRates removed (most conservative).</p>
+      <div class="note">Cross-validation numbers (training portion) were used to <i>choose</i> the model; the test result is the only final estimate. Scores are not calibrated probabilities, and the model has not been validated for live prediction during a running session.</div></div>
+  </div>
+</section>
+
+<!-- 2 REQUIREMENTS -->
+<section id="requirements">
+  <span class="eyebrow">What the teacher asked for</span>
+  <h1>The ten project requirements</h1>
+  <p class="lede">The instructor's brief has ten points. Each card shows the requirement, what was done in this project, and where to see it.</p>
+  <div class="grid g2">
+    {% for n, title, ask, done, where in requirements %}
+    <div class="card req"><div class="num">{{ n }}</div><div>
+      <h3>{{ title }}</h3><div class="ask">“{{ ask }}”</div><div class="done">✔ DONE</div><div>{{ done }}</div><div class="where">→ {{ where }}</div></div></div>
+    {% endfor %}
+  </div>
+  <div class="note">Design note for requirement 8: the instructor asked for a <i>simple</i> dashboard without unnecessary colours. This one uses a single blue accent on a light background, no animation beyond a short fade, and a plain sidebar.</div>
+</section>
+
+<!-- 3 EDA -->
+<section id="eda">
+  <span class="eyebrow">Requirement 3</span><h1>Data cleaning and exploratory analysis</h1>
+  <p class="lede">What was checked and changed before modelling, and what the data looks like.</p>
+  <div class="grid g2">
+    <div class="card"><h2>Cleaning steps</h2><ul class="clean">
+      <li>12,330 rows × 18 columns; <b>no missing values</b>.</li><li><b>125 exact duplicate rows removed</b> → 12,205 sessions (15.63 % buyers).</li>
+      <li>“June” spelled consistently as “Jun”; booleans converted to 0/1.</li><li>Extreme but plausible durations (very long sessions) were <b>kept</b>; tree models are robust to them.</li>
+      <li>Only 10 months occur in the data (no January or April).</li><li>Split: 9,764 training / 2,441 test sessions, stratified, seed 42.</li></ul></div>
+    <div class="card"><h2>Key findings</h2><ul class="clean">
+      <li>PageValues has the strongest correlation with Revenue (0.5); ExitRates is negative.</li><li>BounceRates ↔ ExitRates and ProductRelated ↔ its duration correlate at about 0.9.</li>
+      <li>Buyers typically have more page views and lower exit rates.</li><li>The classes are imbalanced (15.6 % buyers) → class weights and ranking metrics.</li></ul></div>
+  </div>
+  <div class="card"><h2>Figures</h2>
+    <div class="pills">{% for f, t, c in eda %}<button class="pill {{ 'on' if loop.first }}" data-eda="{{ loop.index0 }}">{{ t }}</button>{% endfor %}</div>
+    {% for f, t, c in eda %}<div class="edaitem" id="eda-{{ loop.index0 }}" style="display:{{ 'block' if loop.first else 'none' }}"><img class="chart" style="max-width:820px" src="{{ url_for('figures', name=f) }}" alt="{{ t }}"><p class="caption">{{ c }}</p></div>{% endfor %}
+    <div class="note warn"><b>Label exposure:</b> these figures are descriptive statistics of the whole cleaned data set. Stage 3 computed label-conditional statistics (purchase rate by month and visitor type, correlation with Revenue, box-plots by class) on <b>all</b> rows, including rows later held out as the test set. No cleaning rule or feature definition was derived from them, but the test set was therefore not completely label-blind.</div></div>
+</section>
+
+<!-- 4 FEATURES -->
+<section id="features">
+  <span class="eyebrow">Requirement 4</span><h1>Feature engineering and selection</h1>
+  <p class="lede">New features were created from the raw columns, and the most useful ones were selected <i>inside</i> every training fold, so that no validation label ever influenced the choice.</p>
+  <div class="grid g2">
+    <div class="card"><h2>Pipeline</h2><ol class="steps">
+      <li><b>Engineer</b> — total pages and time, average time per page, product-page share, log durations, BounceExitGap, visitor/month/season indicators, traffic groups.</li>
+      <li><b>Filter</b> — drop features correlated above 0.95 with an earlier one.</li>
+      <li><b>Rank</b> — mutual information and Random Forest importance combined; keep the top 20 plus any with importance ≥ 0.01.</li>
+      <li><b>Encode &amp; fit</b> — 6 categorical columns encoded; classifier fitted. All inside one pipeline per fold.</li></ol>
+      <p class="caption">The final model uses {{ n_selected }} selected features plus the 6 categorical columns; PageValues was removed before selection (scenario E2). Selection is stable across folds (mean Jaccard ≈ 0.85–0.87).</p></div>
+    <div class="card"><h2>Most important features (final model)</h2><img class="chart" src="{{ url_for('static', filename='charts/importance.png') }}" alt="Feature importance">
+      <p class="caption">Impurity-based importance on the training data: it favours features with many distinct values and does not prove cause and effect. ExitRates, BounceRates and BounceExitGap rank high; their availability at prediction time is uncertain (see Limitations).</p></div>
+  </div>
+</section>
+
+<!-- 5 MODEL -->
+<section id="model">
+  <span class="eyebrow">Requirement 5</span><h1>The proposed model: Random Forest</h1>
+  <p class="lede">An ensemble of many decision trees, each trained on a random sample of the data and random subsets of features; their scores are averaged.</p>
+  <div class="grid g2">
+    <div class="card"><h2>How it works</h2><ol class="steps">
+      <li><b>Bootstrap</b> — each of B = 500 trees is trained on n rows drawn with replacement.</li>
+      <li><b>Random features</b> — at every split only m = √p randomly chosen features are considered.</li>
+      <li><b>Split by purity</b> — choose the split with the largest Gini gain.</li>
+      <li><b>Average</b> — the forest score is the mean of the trees' leaf shares of buyers.</li>
+      <li><b>Decide</b> — predict “purchase” if the score ≥ 0.45.</li></ol></div>
+    <div class="card"><h2>The mathematics</h2>
+      <div class="formula">Gini impurity   i(t) = 1 − Σₖ pₖ(t)²
+Split gain      Δ = i(t) − (n_L/n_t)·i(t_L) − (n_R/n_t)·i(t_R)
+Forest score    p̂(x) = (1/B) · Σ_b p̂_b(x),   B = 500
+Variance        Var = ρσ² + (1 − ρ)σ² / B
+Class weights   w_c = n / (2·n_c)  →  buyers 3.20, non-buyers 0.59
+Decision        ŷ = 1 if p̂(x) ≥ 0.45</div>
+      <p class="caption">Averaging many partly decorrelated trees lowers the variance of a single deep tree (ρ = correlation between trees, σ² = variance of one tree). Class weights make the rare buyers count more, which is why the score is <b>not</b> a calibrated probability.</p></div>
+  </div>
+  <div class="card"><h2>The four models compared</h2>
+    <table><tr><th>Model</th><th>Idea</th><th>Tuned settings (inner CV)</th></tr>
+      <tr><td>Logistic Regression</td><td>Linear score through a sigmoid, L2 penalty</td><td>C: 11 values (0.0001 – 10)</td></tr>
+      <tr><td>Decision Tree</td><td>One tree of Gini splits</td><td>depth, leaf size (12 of 12)</td></tr>
+      <tr class="final"><td>Random Forest (final)</td><td>Average of randomised trees</td><td>trees, depth, leaf size (12 of 18)</td></tr>
+      <tr><td>CatBoost</td><td>Gradient-boosted trees, native categories</td><td>depth, learning rate, L2 (12 of 27)</td></tr></table>
+    <p class="caption">Final settings: 500 trees, unlimited depth, min_samples_leaf 5, class-balanced, threshold 0.45 (chosen from inner cross-validation on training data only). Search budgets differed between models.</p></div>
+</section>
+
+<!-- 6 COMPARISON -->
+<section id="comparison">
+  <span class="eyebrow">Requirements 6 &amp; 7</span><h1>Model comparison <span class="badge b-cv">CROSS-VALIDATION</span></h1>
+  <p class="lede">All four models on identical folds: 5-fold nested cross-validation on the 9,764 training sessions. Bars show the mean, whiskers the standard deviation over folds. Average Precision (area under the precision–recall curve; chance = 0.156) was the primary metric.</p>
+  <div class="pills">
+    <button class="pill on" data-scn="E2">E2 · without PageValues <span class="badge b-pri">PRIMARY</span></button>
+    <button class="pill" data-scn="R">R · with PageValues <span class="badge b-sec">SECONDARY</span></button>
+    <button class="pill" data-scn="E4">E4 · also without ExitRates / BounceRates <span class="badge b-sup">SUPPL.</span></button></div>
+  <div class="card">
+    {% for s in ['E2','R','E4'] %}
+    <img class="chart" id="cvimg-{{ s }}" style="display:{{ 'block' if s=='E2' else 'none' }}" src="{{ url_for('static', filename='charts/cv_' ~ s ~ '.png') }}" alt="Cross-validation comparison {{ s }}">
+    {% endfor %}
+  </div>
+  {% for s in ['E2','R','E4'] %}
+  <div class="card" id="cvtab-{{ s }}" style="display:{{ 'block' if s=='E2' else 'none' }}"><table><tr><th>Model</th><th>Avg Precision</th><th>ROC-AUC</th><th>F1</th><th>Precision</th><th>Recall</th></tr>
+    {% for r in tables[s] %}<tr class="{{ 'final' if r.final }}"><td>{{ r.model }}{% if r.final %} · final{% endif %}</td><td>{{ r.average_precision }}</td><td>{{ r.roc_auc }}</td><td>{{ r.f1 }}</td><td>{{ r.precision }}</td><td>{{ r.recall }}</td></tr>{% endfor %}</table></div>
+  {% endfor %}
+  <div class="note"><b>Reading the comparison.</b> Two tiers: Random Forest and CatBoost are about 0.05–0.065 Average Precision above Logistic Regression and Decision Tree in every fold. Random Forest vs CatBoost differs by only 0.006 (fold noise ≈ 0.014), so they are <b>practically tied</b>; Random Forest was chosen for ≈ 6× cheaper tuning, only needing scikit-learn, stable settings and higher recall — not for a meaningful accuracy advantage.</div>
+</section>
+
+<!-- 7 SCENARIOS -->
+<section id="scenarios">
+  <span class="eyebrow">Requirement 9</span><h1>Scenario comparison: E2 · R · E4 <span class="badge b-cv">CROSS-VALIDATION</span></h1>
+  <p class="lede">What changes when features whose availability is uncertain are removed.</p>
+  <div class="card"><img class="chart" src="{{ url_for('static', filename='charts/scenarios.png') }}" alt="Scenario comparison"></div>
+  <div class="grid g3">
+    <div class="card"><h3>PageValues carries most of the signal</h3><p>Average Precision of the best models falls from about <b>0.75</b> (R) to about <b>0.38</b> (E2); ROC-AUC from 0.93 to 0.78.</p></div>
+    <div class="card"><h3>ExitRates / BounceRates add little</h3><p>Removing them as well (E4) costs only about <b>0.02</b> more Average Precision (Random Forest 0.380 → 0.360).</p></div>
+    <div class="card"><h3>The ranking never changes</h3><p>Random Forest ≈ CatBoost &gt; Logistic Regression, Decision Tree in all three scenarios.</p></div>
+  </div>
+  <div class="note warn">PageValues is a Google Analytics page-level value built from purchases. Whether it is available when a prediction is needed cannot be shown from the data, so R numbers must not be presented as real-world performance.</div>
+</section>
+
+<!-- 8 FINAL -->
+<section id="final">
+  <span class="eyebrow">Requirement 6</span><h1>Final test result <span class="badge b-test">FINAL TEST</span></h1>
+  <p class="lede">The selected Random Forest (scenario E2) was refitted on the full training portion and evaluated <b>once</b> on the untouched 20 % test set. Nothing was tuned afterwards.</p>
+  <div class="card"><table><tr><th>Metric</th><th>Test value</th><th>95 % bootstrap interval</th><th>Cross-validation (E2)</th></tr>
+    {% for k in kpis %}<tr><td>{{ k.name }}</td><td><b>{{ k.test }}</b></td><td>{{ k.ci }}</td><td>{{ k.cv }}</td></tr>{% endfor %}</table>
+    <p class="caption">{{ "{:,}".format(T.n_test) }} sessions, {{ T.tp + T.fn }} buyers ({{ "%.1f"|format(T.positive_rate*100) }} %), threshold {{ T.threshold }}. Intervals describe test-sample noise only.</p></div>
+  <div class="grid g2">
+    <div class="card"><img class="chart" src="{{ url_for('static', filename='charts/cv_vs_test.png') }}" alt="CV vs test"><p class="caption">The test values agree with cross-validation (within about one fold sd) → no sign of overfitting to the validation folds.</p></div>
+    <div class="card"><img class="chart" style="max-width:380px" src="{{ url_for('static', filename='charts/test_confusion.png') }}" alt="Confusion matrix">
+      <table style="margin-top:8px"><tr><th></th><th>Predicted no purchase</th><th>Predicted purchase</th></tr>
+        <tr><td><b>Actual no purchase</b></td><td>TN = {{ "{:,}".format(T.tn) }}</td><td>FP = {{ "{:,}".format(T.fp) }}</td></tr>
+        <tr><td><b>Actual purchase</b></td><td>FN = {{ "{:,}".format(T.fn) }}</td><td>TP = {{ "{:,}".format(T.tp) }}</td></tr></table></div>
+  </div>
+  <div class="card"><img class="chart" src="{{ url_for('static', filename='charts/test_curves.png') }}" alt="Test curves"><p class="caption">Left: precision falls as more buyers are recalled; the dotted line is the chance level 0.156. Right: ROC curve; the diagonal is random ranking.</p></div>
+  <div class="note"><b>Reading the confusion matrix.</b> Of {{ T.tp + T.fn }} real buyers, {{ T.tp }} were found (recall {{ "%.2f"|format(T.recall) }}); of {{ T.tp + T.fp }} flagged sessions, {{ T.tp }} bought (precision {{ "%.2f"|format(T.precision) }}) — about {{ "%.1f"|format(T.fp / T.tp) }} false alarms per true buyer. Performance is modest but clearly above chance (Average Precision 0.373 vs 0.156). A lower threshold finds more buyers at the price of more false alarms; the right threshold depends on the costs of a missed buyer versus a wasted action.</div>
+</section>
+
+<!-- 9 PREDICT -->
+<section id="predict">
+  <span class="eyebrow">Requirement 8 · interactive</span><h1>Predict one completed session</h1>
+  <p class="lede">Enter the summary of a <b>completed</b> session (whole-session totals, as in the training data). The result is a model <b>score</b>, not a probability of purchase; the model has not been validated for live prediction. PageValues is not an input — the final model excludes it.</p>
+  <div class="grid g2">
+    <div class="card"><form id="pf" class="pf" autocomplete="off">
+      <div><label>Administrative pages <small>(count)</small></label><input name="Administrative" value="0" data-lab="Administrative pages"></div>
+      <div><label>Administrative time <small>(seconds)</small></label><input name="Administrative_Duration" value="0" data-lab="Administrative time"></div>
+      <div><label>Informational pages <small>(count)</small></label><input name="Informational" value="0" data-lab="Informational pages"></div>
+      <div><label>Informational time <small>(seconds)</small></label><input name="Informational_Duration" value="0" data-lab="Informational time"></div>
+      <div><label>Product-related pages <small>(count)</small></label><input name="ProductRelated" value="20" data-lab="Product-related pages"></div>
+      <div><label>Product time <small>(seconds)</small></label><input name="ProductRelated_Duration" value="600" data-lab="Product time"></div>
+      <div><label>BounceRates <small>(0 – 1)</small></label><input name="BounceRates" value="0.02" data-lab="BounceRates"></div>
+      <div><label>ExitRates <small>(0 – 1)</small></label><input name="ExitRates" value="0.04" data-lab="ExitRates"></div>
+      <div><label>Month</label><select name="Month">{% for v in levels.Month %}<option {{ 'selected' if v=='Nov' }}>{{ v }}</option>{% endfor %}</select></div>
+      <div><label>Visitor type</label><select name="VisitorType">{% for v in levels.VisitorType %}<option {{ 'selected' if v=='Returning_Visitor' }}>{{ v }}</option>{% endfor %}</select></div>
+      <div><label>Closeness to a special day</label><select name="SpecialDay">{% for v in ['0.0','0.2','0.4','0.6','0.8','1.0'] %}<option>{{ v }}</option>{% endfor %}</select></div>
+      <div><label>Traffic type <small>(code)</small></label><select name="TrafficType">{% for v in levels.TrafficType %}<option {{ 'selected' if v=='2' }}>{{ v }}</option>{% endfor %}</select></div>
+      <div><label>Operating system <small>(code)</small></label><select name="OperatingSystems">{% for v in levels.OperatingSystems %}<option {{ 'selected' if v=='2' }}>{{ v }}</option>{% endfor %}</select></div>
+      <div><label>Browser <small>(code)</small></label><select name="Browser">{% for v in levels.Browser %}<option {{ 'selected' if v=='2' }}>{{ v }}</option>{% endfor %}</select></div>
+      <div><label>Region <small>(code)</small></label><select name="Region">{% for v in levels.Region %}<option>{{ v }}</option>{% endfor %}</select></div>
+      <div><label>Weekend</label><label style="font-weight:400"><input type="checkbox" name="Weekend" style="width:auto"> session on a weekend</label></div>
+      <div style="grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;margin-top:6px"><button class="btn p" type="submit">Predict</button>
+        <button class="btn s" type="button" id="ex1">Example: buyer from training data</button><button class="btn s" type="button" id="ex0">Example: non-buyer from training data</button></div>
+    </form></div>
+    <div class="card"><h2>Result</h2><div id="result"><p class="caption">Fill in the fields and press <b>Predict</b>.</p></div>
+      <div class="note"><b>Input rules:</b> counts are whole numbers ≥ 0; times ≥ 0 seconds (and 0 if the page count is 0); rates between 0 and 1. Invalid input is explained and no prediction is made; values outside the training range give a warning.</div></div>
+  </div>
+</section>
+
+<!-- 10 LIMITS -->
+<section id="limits">
+  <span class="eyebrow">Scientific honesty</span><h1>Limitations</h1>
+  <p class="lede">What the results do — and do not — show.</p>
+  <div class="grid g2">{% for t, d in limits %}<div class="card limit"><h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+</section>
+
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
